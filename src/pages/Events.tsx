@@ -37,7 +37,7 @@ const Events = () => {
     };
   }, [isAnyGalleryOpen]);
 
-  const upcomingEvents = upcomingEventsData.map(e => ({
+  const upcomingEvents = (upcomingEventsData as any[]).map(e => ({
     ...e,
     title: t(e.titleKey),
     date: t(e.dateKey),
@@ -230,6 +230,11 @@ const Events = () => {
             </TabsList>
 
             <TabsContent value="upcoming" className="space-y-8">
+              {upcomingCourses.length === 0 && upcomingEvents.length === 0 && (
+                <p className="mx-auto max-w-xl py-12 text-center text-lg text-muted-foreground">
+                  {t('events.noUpcoming')}
+                </p>
+              )}
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {upcomingCourses.map((course) => (
                   <CourseCard key={`course-${course.id}`} course={course} />

@@ -94,6 +94,7 @@
     "events.notfound": "Event not found.",
     "events.back": "Back to events",
     "events.registerNow": "Register now",
+    "events.noUpcoming": "New events coming soon. Follow us on social media so you don't miss anything!",
     "events.featured": "Featured",
     
     "events.detail.about": "About this Event",
@@ -180,8 +181,8 @@
     "events.past.1.description": "Internal event for team building",
 
     "events.past.2.title": "Cultural Exchange",
-    "events.past.2.date": "2024",
-    "events.past.2.description": "Learn about other cultures and make friends around Europe",
+    "events.past.2.date": "July 2024",
+    "events.past.2.description": "Joint activity with other BEST local groups from across Europe.",
     
     "contact.title": "Contact Us",
     "contact.subtitle": "Have questions? We are here to help",

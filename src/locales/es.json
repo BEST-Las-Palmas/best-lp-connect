@@ -94,6 +94,7 @@
   "events.notfound": "Evento no encontrado.",
   "events.back": "Volver a eventos",
   "events.registerNow": "Regístrate ahora",
+  "events.noUpcoming": "Pronto anunciaremos nuevos eventos. ¡Síguenos en redes para no perderte nada!",
   "events.featured": "Destacado",
 
   "events.detail.about": "Sobre este evento",
@@ -180,8 +181,8 @@
   "events.past.1.description": "Evento interno de fortalecimiento de equipo.",
 
   "events.past.2.title": "Intercambio Cultural",
-  "events.past.2.date": "2024",
-  "events.past.2.description": "Aprende sobre otras culturas y haz amigos de toda Europa.",
+  "events.past.2.date": "Julio de 2024",
+  "events.past.2.description": "Actividad conjunta con otros grupos locales de BEST de toda Europa.",
 
   "contact.title": "Contáctanos",
   "contact.subtitle": "¿Tienes preguntas? Estamos aquí para ayudarte.",
