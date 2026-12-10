@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -26,6 +26,17 @@ const Events = () => {
   const [isGalleryEventOpen, setIsGalleryEventOpen] = useState(false);
   const [isGalleryCourseOpen, setIsGalleryCourseOpen] = useState(false);
 
+  // Mientras una galería está abierta, bloquea el scroll de la página de fondo
+  const isAnyGalleryOpen = isGalleryEventOpen || isGalleryCourseOpen;
+  useEffect(() => {
+    if (!isAnyGalleryOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [isAnyGalleryOpen]);
+
   const upcomingEvents = upcomingEventsData.map(e => ({
     ...e,
     title: t(e.titleKey),
@@ -42,7 +53,7 @@ const Events = () => {
     image: getImage(e.image) || e.image,
   }));
 
-  const upcomingCourses = upcomingCoursesData.map(c => ({
+  const upcomingCourses = (upcomingCoursesData as any[]).map(c => ({
     ...c,
     title: t(c.titleKey),
     date: t(c.dateKey),
@@ -209,19 +220,22 @@ const Events = () => {
         </div>
       </section>
 
-      {/* Courses Section */}
-      <section className="section-padding bg-secondary/50">
+      {/* Events & Courses Section */}
+      <section className="section-padding">
         <div className="container-custom">
           <Tabs defaultValue="upcoming" className="w-full">
             <TabsList className="mb-8 grid w-full max-w-md mx-auto grid-cols-2">
-              <TabsTrigger value="upcoming">{t('courses.upcoming')}</TabsTrigger>
-              <TabsTrigger value="past">{t('courses.past')}</TabsTrigger>
+              <TabsTrigger value="upcoming">{t('events.upcoming')}</TabsTrigger>
+              <TabsTrigger value="past">{t('events.past')}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="upcoming" className="space-y-8">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {upcomingCourses.map((course) => (
-                  <CourseCard key={course.id} course={course} />
+                  <CourseCard key={`course-${course.id}`} course={course} />
+                ))}
+                {upcomingEvents.map((event) => (
+                  <EventCard key={`event-${event.id}`} event={event} />
                 ))}
               </div>
             </TabsContent>
@@ -229,14 +243,17 @@ const Events = () => {
             <TabsContent value="past" className="space-y-8">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {pastCourses.map((course) => (
-                  <CourseCard key={course.id} course={course} isPast />
+                  <CourseCard key={`course-${course.id}`} course={course} isPast />
+                ))}
+                {pastEvents.map((event) => (
+                  <EventCard key={`event-${event.id}`} event={event} isPast />
                 ))}
               </div>
             </TabsContent>
           </Tabs>
 
           <Dialog open={isGalleryCourseOpen} onOpenChange={setIsGalleryCourseOpen} modal={false}>
-            <DialogContent className="max-w-5xl">
+            <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto overscroll-contain">
               <DialogHeader>
                 <DialogTitle>
                   {selectedCourse ? selectedCourse.title : t('courses.gallery')}
@@ -247,9 +264,10 @@ const Events = () => {
                 <PhotoProvider>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-4">
                     {selectedCourse.gallery.map((img: string, index: number) => (
-                      <PhotoView key={index} src={img}>
+                      <PhotoView key={index} src={getImage(img)}>
                         <img
                           src={getImage(img)}
+                          loading="lazy"
                           alt={`Gallery ${index + 1}`}
                           className="h-48 w-full object-cover rounded-lg shadow-sm cursor-pointer transition-transform hover:scale-105"
                         />
@@ -262,37 +280,9 @@ const Events = () => {
               )}
             </DialogContent>
           </Dialog>
-        </div>
-      </section>
-
-      {/* Events Section */}
-      <section className="section-padding">
-        <div className="container-custom">
-          <Tabs defaultValue="upcoming" className="w-full">
-            <TabsList className="mb-8 grid w-full max-w-md mx-auto grid-cols-2">
-              <TabsTrigger value="upcoming">{t('events.upcoming')}</TabsTrigger>
-              <TabsTrigger value="past">{t('events.past')}</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="upcoming" className="space-y-8">
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {upcomingEvents.map((event) => (
-                  <EventCard key={event.id} event={event} />
-                ))}
-              </div>
-            </TabsContent>
-
-            <TabsContent value="past" className="space-y-8">
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {pastEvents.map((event) => (
-                  <EventCard key={event.id} event={event} isPast />
-                ))}
-              </div>
-            </TabsContent>
-          </Tabs>
 
           <Dialog open={isGalleryEventOpen} onOpenChange={setIsGalleryEventOpen} modal={false}>
-            <DialogContent className="max-w-5xl">
+            <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto overscroll-contain">
               <DialogHeader>
                 <DialogTitle>
                   {selectedEvent ? selectedEvent.title : t('events.gallery')}

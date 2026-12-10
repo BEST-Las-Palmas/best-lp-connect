@@ -32,12 +32,18 @@
     "home.sponsors.past": "Past Sponsors",
     
     "about.title": "About Us",
+    "about.vm.badge": "Vision and mission",
+    "about.vm.title": "Why are we here?",
+    "about.vm.intro": "Two guiding principles shape everything we do: building a diverse, inclusive community and helping students grow into their fullest potential.",
     "about.mission.title": "Our Mission",
-    "about.mission.text": "To promote academic excellence and personal development of technology students through complementary educational experiences, cultural exchange, and international cooperation.",
+    "about.mission.subtitle": "Developing Students",
+    "about.mission.text": "BEST helps students to achieve an international mindset, to reach a better understanding of cultures and societies and to develop the capacity to work in culturally diverse environments. BEST creates opportunities for personal development of students and supports them in reaching their full potential.",
     "about.vision.title": "Our Vision",
-    "about.vision.text": "To be the reference point for engineering and technology students in Las Palmas, connecting them with academic and professional growth opportunities at the European level.",
+    "about.vision.subtitle": "Empowered Diversity",
+    "about.vision.text": "People understand and respect different cultures and societies. The environment of empowered diversity supports people in applying their full potential and acting responsibly.",
     
     "about.board.title": "Board of Directors",
+    "about.board.emailCopied": "Email copied",
     "about.board.description": "Meet the team that makes BEST Las Palmas possible",
     
     "about.board.president": "President",
@@ -49,9 +55,10 @@
     "about.board.treasurer": "Treasurer",
     "about.board.treasurer.quote": "Managing resources for maximum impact",
 
-    "about.board.hr": "Human Resources",
+    "about.board.hr": "Human Resources Coordinator",
     "about.board.hr.quote": "Building strong teams, creating leaders",
 
+    "about.board.fundraising": "Fundraising/Corporate Relations Coordinator",
     "about.board.cr": "Corporate Relations",
     "about.board.cr.quote": "Connecting students with industry",
 
@@ -146,7 +153,7 @@
     "courses.resources.viewGuide": "View Guide",
 
     "courses.upcoming.1.title": "INSIDE AI: Where Data Becomes Smart",
-    "courses.upcoming.1.date": "March 19-26, 2025",
+    "courses.upcoming.1.date": "March 19-26, 2026",
     "courses.upcoming.1.shortdescription": "The world is transforming, and data is at the heart of it. Every click, every image, every movement generates information that can help us understand and shape the future. But how do we turn this ocean of data into something meaningful? How do we teach machines to learn from it? \n\n BEST Las Palmas invites you to an exciting journey into the world of Data and Artificial Intelligence, surrounded by sunshine, culture, and incredible people in the Canary Islands! Learn how data is collected, cleaned, and transformed to power intelligent systems. \n\n No coding experience? No problem! This course is beginner-friendly, all tools and code will be provided, and you will focus on understanding concepts and applying them creatively. \n\n Let’s discover how raw data becomes smart insight, and how AI can shape our tomorrow!.",
     "courses.upcoming.1.learn1": "Understand how data becomes knowledge through the full AI pipeline.",
     "courses.upcoming.1.learn2": "Learn to collect, clean, and prepare data for intelligent systems.",
