@@ -32,26 +32,33 @@
   "home.sponsors.past": "Patrocinadores anteriores",
 
   "about.title": "Sobre nosotros",
+  "about.vm.badge": "Visión y misión",
+  "about.vm.title": "¿Por qué estamos aquí?",
+  "about.vm.intro": "Dos principios guían todo lo que hacemos: construir una comunidad diversa e inclusiva y ayudar a los estudiantes a desarrollar todo su potencial.",
   "about.mission.title": "Nuestra misión",
-  "about.mission.text": "Promover la excelencia académica y el desarrollo personal de los estudiantes de tecnología mediante experiencias educativas complementarias, intercambio cultural y cooperación internacional.",
+  "about.mission.subtitle": "Desarrollar a los estudiantes",
+  "about.mission.text": "BEST ayuda a los estudiantes a adquirir una mentalidad internacional, a comprender mejor otras culturas y sociedades y a desarrollar la capacidad de trabajar en entornos culturalmente diversos. BEST crea oportunidades para el desarrollo personal de los estudiantes y les acompaña para que alcancen todo su potencial.",
   "about.vision.title": "Nuestra visión",
-  "about.vision.text": "Ser el punto de referencia para los estudiantes de ingeniería y tecnología en Las Palmas, conectándolos con oportunidades de crecimiento académico y profesional a nivel europeo.",
+  "about.vision.subtitle": "Diversidad empoderada",
+  "about.vision.text": "Las personas comprenden y respetan las diferentes culturas y sociedades. Un entorno de diversidad empoderada ayuda a las personas a desarrollar todo su potencial y a actuar con responsabilidad.",
 
   "about.board.title": "Junta directiva",
+  "about.board.emailCopied": "Correo copiado",
   "about.board.description": "Conoce al equipo que hace posible BEST Las Palmas",
 
-  "about.board.president": "Presidente",
+  "about.board.president": "Presidenta",
   "about.board.president.quote": "Liderando con pasión",
 
-  "about.board.secretary": "Secretario",
+  "about.board.secretary": "Secretaria",
   "about.board.secretary.quote": "Organizando la excelencia",
 
   "about.board.treasurer": "Tesorero",
   "about.board.treasurer.quote": "Gestionando recursos para lograr el máximo impacto",
 
-  "about.board.hr": "Recursos Humanos",
+  "about.board.hr": "Coordinadora de Recursos Humanos",
   "about.board.hr.quote": "Construyendo equipos fuertes, creando líderes",
 
+  "about.board.fundraising": "Coordinadora de Fundraising y Relaciones Corporativas",
   "about.board.cr": "Relaciones Corporativas",
   "about.board.cr.quote": "Conectando estudiantes con la industria",
 
@@ -146,7 +153,7 @@
   "courses.resources.viewGuide": "Ver guía",
 
   "courses.upcoming.1.title": "INSIDE AI: Where Data Becomes Smart",
-  "courses.upcoming.1.date": "19–26 de marzo de 2025",
+  "courses.upcoming.1.date": "19–26 de marzo de 2026",
   "courses.upcoming.1.shortdescription": "El mundo está transformándose, y los datos están en el centro de todo. Cada clic, cada imagen, cada movimiento genera información que nos ayuda a entender y modelar el futuro. Pero ¿cómo convertimos este océano de datos en conocimiento? ¿Cómo enseñamos a las máquinas a aprender de él? \n\n BEST Las Palmas te invita a un emocionante viaje al mundo del Dato y la Inteligencia Artificial, rodeado de sol, cultura y gente increíble en las Islas Canarias. Aprende cómo se recopilan, limpian y transforman los datos para impulsar sistemas inteligentes. \n\n ¿Sin experiencia en programación? ¡No hay problema! Este curso está diseñado para principiantes: se proporcionarán todas las herramientas y el código, centrándote en comprender los conceptos y aplicarlos creativamente. \n\n ¡Descubre cómo los datos en bruto se convierten en conocimiento y cómo la IA puede moldear nuestro mañana!",
   "courses.upcoming.1.learn1": "Comprender cómo los datos se convierten en conocimiento a través de todo el proceso de IA.",
   "courses.upcoming.1.learn2": "Aprender a recopilar, limpiar y preparar datos para sistemas inteligentes.",

@@ -1,11 +1,19 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { useLanguage } from '@/hooks/useLanguage';
-import { Target, Eye, Users, Linkedin, Mail } from 'lucide-react';
+import { Goal, Eye, Users, Linkedin, Mail } from 'lucide-react';
 import boardMembersData from '@/settings/about.json';
 import { getImage } from '@/lib/imageMap';
+import { toast } from 'sonner';
 
 const About = () => {
   const { t } = useLanguage();
+
+  // mailto: solo funciona si hay un programa de correo configurado,
+  // así que además copiamos el correo y lo mostramos en un aviso.
+  const copyEmail = (email: string) => {
+    navigator.clipboard?.writeText(email).catch(() => {});
+    toast(t('about.board.emailCopied'), { description: email });
+  };
 
   const boardMembers = boardMembersData.map(member => ({
     ...member,
@@ -30,26 +38,28 @@ const About = () => {
       {/* Mission & Vision */}
       <section className="section-padding">
         <div className="container-custom">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <Card className="border-none bg-gradient-card shadow-lg">
-              <CardContent className="p-8">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary">
-                  <Target className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <h2 className="mb-4 text-2xl font-bold">{t('about.mission.title')}</h2>
-                <p className="text-muted-foreground">{t('about.mission.text')}</p>
-              </CardContent>
-            </Card>
+          <div className="mx-auto mb-16 max-w-3xl text-center">
+            <span className="mb-6 inline-block rounded-full bg-[#6CBE2B] px-4 py-2 text-sm font-semibold text-white">
+              {t('about.vm.badge')}
+            </span>
+            <h2 className="mb-6 text-3xl font-bold md:text-5xl">{t('about.vm.title')}</h2>
+            <p className="text-lg text-foreground/80">{t('about.vm.intro')}</p>
+          </div>
 
-            <Card className="border-none bg-gradient-card shadow-lg">
-              <CardContent className="p-8">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-accent">
-                  <Eye className="h-6 w-6 text-accent-foreground" />
-                </div>
-                <h2 className="mb-4 text-2xl font-bold">{t('about.vision.title')}</h2>
-                <p className="text-muted-foreground">{t('about.vision.text')}</p>
-              </CardContent>
-            </Card>
+          <div className="grid grid-cols-1 gap-12 text-center md:grid-cols-2">
+            <div>
+              <Eye className="mx-auto mb-8 h-16 w-16 text-foreground" strokeWidth={1.75} />
+              <h3 className="text-2xl font-bold text-primary-dark md:text-3xl">{t('about.vision.title')}</h3>
+              <p className="mb-6 text-2xl font-bold md:text-3xl">{t('about.vision.subtitle')}</p>
+              <p className="text-lg text-foreground/80">{t('about.vision.text')}</p>
+            </div>
+
+            <div>
+              <Goal className="mx-auto mb-8 h-16 w-16 text-foreground" strokeWidth={1.75} />
+              <h3 className="text-2xl font-bold text-primary-dark md:text-3xl">{t('about.mission.title')}</h3>
+              <p className="mb-6 text-2xl font-bold md:text-3xl">{t('about.mission.subtitle')}</p>
+              <p className="text-lg text-foreground/80">{t('about.mission.text')}</p>
+            </div>
           </div>
         </div>
       </section>
@@ -85,22 +95,25 @@ const About = () => {
             <p className="mx-auto max-w-2xl text-muted-foreground">{t('about.board.description')}</p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-wrap justify-center gap-6">
             {boardMembers.map((member, index) => (
               <Card
                 key={index}
-                className="border-none bg-card shadow-md transition-all hover:shadow-glow hover:scale-105"
+                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(20%-1.2rem)] border-none bg-card shadow-md transition-all hover:shadow-glow hover:scale-105"
               >
                 <CardContent className="p-6 text-center">
                   <div className="mb-4 flex h-24 w-24 mx-auto items-center justify-center rounded-full bg-gradient-hero overflow-hidden">
-                    {getImage(boardMembersData[index].image) ? (
-                      <img 
-                        src={getImage(boardMembersData[index].image)} 
+                    {boardMembersData[index].image && getImage(boardMembersData[index].image) ? (
+                      <img
+                        src={getImage(boardMembersData[index].image)}
                         alt={member.name}
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <span className="text-4xl">{boardMembersData[index].image}</span>
+                      // Sin foto: se muestran las iniciales (nombre + primer apellido)
+                      <span className="text-3xl font-bold text-primary-foreground">
+                        {member.name.split(' ').slice(0, 2).map((word) => word[0]).join('').toUpperCase()}
+                      </span>
                     )}
                   </div>
                   <h3 className="mb-1 text-lg font-bold">{member.name}</h3>
@@ -123,6 +136,8 @@ const About = () => {
                     {boardMembersData[index].email && (
                       <a
                         href={`mailto:${boardMembersData[index].email}`}
+                        onClick={() => copyEmail(boardMembersData[index].email)}
+                        title={boardMembersData[index].email}
                         className="flex items-center justify-center h-8 w-8 rounded-full bg-primary/10 hover:bg-primary hover:text-primary-foreground transition-colors"
                         aria-label={`Email de ${member.name}`}
                       >
