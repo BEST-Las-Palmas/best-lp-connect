@@ -14,7 +14,7 @@ const EventDetail = () => {
   const { id } = useParams();
   const { t } = useLanguage();
 
-  const allEvents = [...upcomingEventsData, ...pastEventsData];
+  const allEvents = [...(upcomingEventsData as any[]), ...pastEventsData];
   const event = allEvents.find((e) => e.id.toString() === id);
 
   if (!event) {
